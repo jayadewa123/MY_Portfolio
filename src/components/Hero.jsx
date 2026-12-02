@@ -41,29 +41,35 @@ const Hero = () => {
           position: 'relative',
           margin: '0 auto',
         }}>
-          <img
-            src="/portfolio.png"
-            alt="Dilanka Jayadewa"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 12%',
-              borderRadius: '50%',
-              display: 'block',
-            }}
-            id="profile-picture"
-            onError={(e) => {
-              if (e.target.src.includes('portfolio.png')) {
-                e.target.src = '/portpolio.png';
-              } else if (e.target.src.includes('portpolio.png')) {
-                e.target.src = '/Portfolio.png';
-              } else {
+          <div style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: '50%',
+            overflow: 'hidden',
+            position: 'relative',
+            background: 'radial-gradient(circle at 50% 40%, #e7e9ee 0%, #dfe2e9 65%, #d7dbe3 100%)',
+          }}>
+            <img
+              src="/profile-hero.jpg"
+              alt="Dilanka Jayadewa"
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                width: '82%',
+                height: 'auto',
+                display: 'block',
+                WebkitMaskImage: 'radial-gradient(ellipse 92% 95% at 50% 62%, #000 72%, transparent 100%)',
+                maskImage: 'radial-gradient(ellipse 92% 95% at 50% 62%, #000 72%, transparent 100%)',
+              }}
+              id="profile-picture"
+              onError={(e) => {
                 e.target.onerror = null;
                 e.target.src = '/profile.png';
-              }
-            }}
-          />
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>

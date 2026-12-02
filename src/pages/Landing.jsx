@@ -19,7 +19,11 @@ const Landing = () => {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const words = ['Aspiring Software Engineer', portfolioData.personalInfo.title];
+    const words = [
+      'Software Quality Assurance Engineer',
+      'Software Developer',
+      portfolioData.personalInfo.title,
+    ];
     const targetWord = words[wordIndex];
     let typingSpeed = isDeleting ? 30 : 80;
 
@@ -66,9 +70,11 @@ const Landing = () => {
         <section id="home" className="landing-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
           <div className="landing-hero container animate-fade-in" style={{ position: 'relative' }}>
             <div className="landing-text-content">
-              {/* Elegant Smaller Greeting */}
+              {/* Elegant Greeting with Name */}
               <p className="hero-greeting-text">
-                Hey There !! <span className="hero-wave">👋</span>
+                <span>Hi, I&apos;m</span>
+                <span className="hero-name-gradient">{portfolioData.personalInfo.name}</span>
+                <span className="hero-wave">👋</span>
               </p>
 
               {/* Main Headline: Bold Dynamic Typing Role */}
@@ -80,12 +86,12 @@ const Landing = () => {
                 </span>
               </h1>
 
-              {/* Subtext description (Option 1: Full-Stack Web Focused) */}
+              {/* Subtext description */}
               <p className="hero-subtext">
-                Passionate Full-Stack Developer specializing in building high-performance, responsive web applications and scalable digital solutions. From interactive frontends to robust backend systems, I bring ideas to life with clean, efficient code.
+                Software Quality Assurance Engineer and Full-Stack Developer focused on building reliable, user-friendly web applications. I combine clean development with thorough manual and automated testing to ensure high-quality software.
               </p>
 
-              {/* CTA Buttons */}
+              {/* CTA Button */}
               <div className="hero-cta-group">
                 <a
                   href="#projects"
@@ -96,26 +102,10 @@ const Landing = () => {
                   }}
                   className="btn-hero-primary"
                 >
-                  <span>Start a Project</span>
+                  <span>View My Work</span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                    window.history.pushState(null, '', '/contact');
-                  }}
-                  className="btn-hero-outline"
-                >
-                  <span>Contact</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </a>
               </div>
@@ -165,21 +155,17 @@ const Landing = () => {
               <div className="hero-ambient-sphere"></div>
 
               <div className="hero-avatar-circle">
-                <img
-                  src="/portfolio.png"
-                  alt={portfolioData.personalInfo.name}
-                  className="hero-avatar-circle-img"
-                  onError={(e) => {
-                    if (e.target.src.includes('portfolio.png')) {
-                      e.target.src = '/portpolio.png';
-                    } else if (e.target.src.includes('portpolio.png')) {
-                      e.target.src = '/Portfolio.png';
-                    } else {
+                <div className="hero-avatar-circle-frame">
+                  <img
+                    src="/profile-hero.jpg"
+                    alt={portfolioData.personalInfo.name}
+                    className="hero-avatar-circle-img"
+                    onError={(e) => {
                       e.target.onerror = null;
                       e.target.src = '/profile.png';
-                    }
-                  }}
-                />
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>

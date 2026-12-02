@@ -1,36 +1,34 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { portfolioData } from '../data';
+
+const SECTIONS = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const navigate = useNavigate();
-
-  const sections = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // 1. Update scrolled state for navbar styling
       setScrolled(window.scrollY > 50);
 
-      // 2. Scroll spy: Find which section is currently in view
-      const scrollPosition = window.scrollY + 200; // Offset for navbar height
+      const scrollPosition = window.scrollY + 200;
 
-      for (const section of sections) {
+      for (const section of SECTIONS) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            if (activeSection !== section) {
-              setActiveSection(section);
-              // Update URL path without pushing history state
-              const newPath = section === 'home' ? '/' : `/${section}`;
-              if (window.location.pathname !== newPath) {
-                window.history.replaceState(null, '', newPath);
+            setActiveSection((prev) => {
+              if (prev !== section) {
+                const newPath = section === 'home' ? '/' : `/${section}`;
+                if (window.location.pathname !== newPath) {
+                  window.history.replaceState(null, '', newPath);
+                }
               }
-            }
+              return section;
+            });
             break;
           }
         }
@@ -38,50 +36,140 @@ const Navbar = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    // Initial call to sync URL on page refresh
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeSection]);
+  }, []);
 
   const handleLinkClick = (e, sectionId) => {
     e.preventDefault();
+    setMenuOpen(false);
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
-      // Update history path
       const newPath = sectionId === 'home' ? '/' : `/${sectionId}`;
       window.history.pushState(null, '', newPath);
       setActiveSection(sectionId);
     }
   };
 
+  const initials = portfolioData.personalInfo.name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
   return (
-    <nav className="landing-nav" style={{
-        position: 'fixed', 
-        top: 0, 
-        zIndex: 1000, 
-        transition: 'all 0.3s ease',
-        padding: scrolled ? '15px 5%' : '20px 5%',
-        background: scrolled ? 'rgba(6, 11, 36, 0.95)' : 'rgba(6, 11, 36, 0.8)'
-    }}>
-      <div className="landing-logo" style={{ cursor: 'pointer' }} onClick={(e) => handleLinkClick(e, 'home')}>
-        {portfolioData.personalInfo.name}
-      </div>
-      <ul className="landing-nav-links">
-        {sections.map((sec) => (
-          <li key={sec}>
-            <a 
-              href={`#${sec}`} 
-              onClick={(e) => handleLinkClick(e, sec)}
-              className={activeSection === sec ? 'active-link' : ''} 
-              style={{ textDecoration: 'none', textTransform: 'capitalize' }}
-            >
-              {sec}
-            </a>
-          </li>
+    <header className="floating-nav-wrap">
+      <nav className={`landing-nav ${scrolled ? 'scrolled' : ''}`}>
+        {/* Left: Monogram Badge + Name */}
+        <a
+          href="#home"
+          className="landing-logo"
+          onClick={(e) => handleLinkClick(e, 'home')}
+        >
+          <span className="nav-brand-badge">{initials}</span>
+          <span className="nav-brand-name">{portfolioData.personalInfo.name}</span>
+        </a>
+
+        {/* Center: Navigation Links */}
+        <ul className="landing-nav-links">
+          {SECTIONS.map((sec) => (
+            <li key={sec}>
+              <a
+                href={`#${sec}`}
+                onClick={(e) => handleLinkClick(e, sec)}
+                className={activeSection === sec ? 'active-link' : ''}
+                style={{ textDecoration: 'none', textTransform: 'capitalize' }}
+              >
+                {sec}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Right: Let's Talk CTA */}
+        <a
+          href="#contact"
+          onClick={(e) => handleLinkClick(e, 'contact')}
+          className="nav-cta-btn nav-cta-desktop"
+        >
+          <span>Let&apos;s Talk</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          className="nav-mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          )}
+        </button>
+      </nav>
+
+      {/* Mobile Dropdown */}
+      <div className={`nav-mobile-menu ${menuOpen ? 'open' : ''}`}>
+        {SECTIONS.map((sec) => (
+          <a
+            key={sec}
+            href={`#${sec}`}
+            onClick={(e) => handleLinkClick(e, sec)}
+            className={`nav-mobile-link ${activeSection === sec ? 'active' : ''}`}
+          >
+            {sec}
+          </a>
         ))}
-      </ul>
-    </nav>
+        <a
+          href="#contact"
+          onClick={(e) => handleLinkClick(e, 'contact')}
+          className="nav-cta-btn"
+          style={{ marginTop: '6px', width: '100%' }}
+        >
+          <span>Let&apos;s Talk</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+      </div>
+    </header>
   );
 };
 

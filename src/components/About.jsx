@@ -16,6 +16,18 @@ const About = () => {
       offset: false,
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+      ),
+      title: "QA & Test Automation",
+      desc: "Manual & automated E2E testing with Playwright, API testing with Postman, and JMeter performance testing."
+    },
+    {
+      id: 2,
+      offset: true,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="3" width="20" height="14" rx="2"></rect>
           <line x1="8" y1="21" x2="16" y2="21"></line>
           <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -23,12 +35,12 @@ const About = () => {
           <line x1="13" y1="15" x2="17" y2="15"></line>
         </svg>
       ),
-      title: "Website Design",
-      desc: "We can design for you a website and we can upload them."
+      title: "Full-Stack Web Dev",
+      desc: "Responsive, high-performance web applications built with React.js, Node.js, and Spring Boot."
     },
     {
-      id: 2,
-      offset: true,
+      id: 3,
+      offset: false,
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="2"></rect>
@@ -37,22 +49,8 @@ const About = () => {
           <rect x="3" y="14" width="7" height="7" rx="2"></rect>
         </svg>
       ),
-      title: "Mobile & Desktop App",
-      desc: "We can create for you mobile and desktop applications."
-    },
-    {
-      id: 3,
-      offset: false,
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="4 9 12 15 20 9"></polyline>
-          <path d="M9 19v-6"></path>
-          <path d="M15 19v-4"></path>
-        </svg>
-      ),
-      title: "UI & UX Design",
-      desc: "We can create for you intuitive mobile and desktop UI/UX."
+      title: "Mobile & UI/UX Design",
+      desc: "Intuitive Figma interfaces and user-friendly mobile applications focused on smooth experiences."
     },
     {
       id: 4,
@@ -66,7 +64,7 @@ const About = () => {
         </svg>
       ),
       title: "Backend & APIs",
-      desc: "Robust backend services, scalable REST APIs, and database solutions."
+      desc: "Robust backend services, scalable REST APIs, and database solutions with MongoDB, MySQL, and PostgreSQL."
     }
   ];
 
@@ -91,7 +89,7 @@ const About = () => {
 
         {/* Right: Detailed About Me Card */}
         <div className="about-card">
-          <p className="about-subheading">Who am i?</p>
+          <p className="about-subheading">Who am I?</p>
 
           <div className="about-description-group">
             {paragraphs.map((para, idx) => (

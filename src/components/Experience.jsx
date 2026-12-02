@@ -1,18 +1,6 @@
 import React from 'react';
-
-const certifications = [
-  {
-    id: 1,
-    title: 'MongoDB Atlas Administrator Path',
-    issuer: 'MongoDB, Inc.',
-    date: 'April 29, 2026',
-    description: 'Successfully completed the MongoDB Atlas Administrator Path certification, gaining deep expertise in managing, deploying, and administering MongoDB databases on the Atlas cloud platform.',
-    icon: '🍃',
-    color: '#38bdf8',
-    bgColor: 'rgba(56, 189, 248, 0.06)',
-    borderColor: 'rgba(56, 189, 248, 0.3)',
-  }
-];
+import CertificationsList from './CertificationsList';
+import WorkExperienceList from './WorkExperienceList';
 
 const education = [
   {
@@ -42,6 +30,17 @@ const Experience = () => {
       <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginTop: '-40px', marginBottom: '80px', fontSize: '1.1rem' }}>
         My academic and professional journey
       </p>
+
+      {/* ===== Work Experience Section ===== */}
+      <WorkExperienceList
+        sectionHeadingStyle={styles.sectionHeading}
+        sectionLineStyle={styles.sectionLine}
+        timelineStyle={styles.timeline}
+        timelineItemStyle={styles.timelineItem}
+        dotStyle={styles.dot}
+        cardStyle={styles.card}
+        badgeStyle={styles.badge}
+      />
 
       {/* ===== Education Section ===== */}
       <div style={{ maxWidth: '850px', margin: '0 auto 80px' }}>
@@ -78,38 +77,12 @@ const Experience = () => {
       </div>
 
       {/* ===== Certifications Section ===== */}
-      <div style={{ maxWidth: '850px', margin: '0 auto' }}>
-        <h3 style={styles.sectionHeading}>
-          <span style={styles.sectionLine}></span>
-          Certifications
-          <span style={styles.sectionLine}></span>
-        </h3>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {certifications.map((cert) => (
-            <div key={cert.id} className="exp-card" style={{ ...styles.card, borderTop: `3px solid ${cert.color}`, background: cert.bgColor }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px' }}>
-                {/* Icon */}
-                <div style={{ fontSize: '2.5rem', lineHeight: 1, minWidth: '50px', textAlign: 'center', paddingTop: '4px' }}>
-                  {cert.icon}
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
-                    <div>
-                      <h4 style={{ ...styles.cardTitle, color: cert.color }}>{cert.title}</h4>
-                      <p style={styles.cardField}>{cert.issuer}</p>
-                    </div>
-                    <div style={{ ...styles.badge, backgroundColor: `${cert.color}22`, color: cert.color, border: `1px solid ${cert.color}44` }}>
-                      {cert.date}
-                    </div>
-                  </div>
-                  <p style={styles.cardStatus}>{cert.description}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <CertificationsList
+        sectionHeadingStyle={styles.sectionHeading}
+        sectionLineStyle={styles.sectionLine}
+        cardStyle={styles.card}
+        badgeStyle={styles.badge}
+      />
       
       <style>{`
         .exp-card {
