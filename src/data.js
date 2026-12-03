@@ -95,6 +95,7 @@ export const portfolioData = {
     }
   ],
   certifications: [
+    "AI/ML Engineer - Stage 3 (SLIIT)",
     "AI/ML Engineer - Stage 2 (SLIIT)",
     "AI/ML Engineer - Stage 1 (SLIIT)",
     "Introduction to JMeter (Simplilearn SkillUP)",
@@ -106,6 +107,19 @@ export const portfolioData = {
     "MongoDB Atlas Administrator Path (MongoDB, Inc.)"
   ],
   certificationList: [
+    {
+      id: 10,
+      title: 'AI/ML Engineer - Stage 3',
+      issuer: 'Centre for Open and Distance Education, Faculty of Computing, SLIIT',
+      date: 'December 3, 2026',
+      credentialId: 'f14bt0nwsh',
+      description: 'Completed Stage 3 of the AI/ML Engineer program conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.',
+      icon: '🤖',
+      brand: 'sliit',
+      logo: '/logos/sliit.png',
+      color: '#f59e0b',
+      bgColor: 'rgba(245, 158, 11, 0.06)',
+    },
     {
       id: 1,
       title: 'AI/ML Engineer - Stage 2',
